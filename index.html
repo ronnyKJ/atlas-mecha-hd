@@ -1,0 +1,137 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ATLAS  ·  移动高清版</title><link rel="preload" href="./atlas.bin" as="fetch" crossorigin>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#060b10;color:#eff4f5;font-family:"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;--o:#ff8039;--edge:clamp(24px,4.3vw,86px);--deck:clamp(74px,10.6vh,115px)}body{overflow:hidden;user-select:none}
+button,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button{border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;transition:color .18s,background .18s,border-color .18s}button:focus-visible,input:focus-visible{outline:2px solid #ffa068;outline-offset:4px}button:hover{color:var(--o)}button svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#app{position:relative;width:100%;height:100%;isolation:isolate;overflow:hidden}
+
+
+#model{pointer-events:auto;touch-action:none;cursor:grab;outline:none}#model:active{cursor:grabbing}
+
+
+header{position:absolute;top:clamp(18px,3.8vh,48px);left:var(--edge);right:var(--edge);display:flex;align-items:center;gap:12px;pointer-events:none}header button{pointer-events:auto}
+.emblem{width:43px;height:38px}.brand{font-size:18px;font-weight:700;letter-spacing:.12em}.slash{height:14px;width:1px;background:#9ba8b177;margin:0 5px}.mono,.tag,.stats small,.idx,.state{font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.mono{font-size:11px;letter-spacing:.2em;font-weight:500;color:#b2c0c6}
+.tools{margin-left:auto;display:flex;gap:10px}.tool,.view{background:#09111991;border:1px solid #ccdeea36;height:42px;min-width:42px;border-radius:5px;backdrop-filter:blur(10px)}.tool:hover,.view:hover{border-color:#ffae7288;background:#19232cce}
+#sound{gap:10px;padding:0 16px;letter-spacing:.08em;font-size:13px}
+#sound i{width:18px;display:flex;align-items:center;gap:2px;height:19px}#sound b{width:2px;height:var(--h);background:var(--o);border-radius:2px}#sound.live b{animation:meter .55s ease-in-out infinite alternate;animation-delay:var(--d)}#sound[aria-pressed=false] b{height:2px;background:#a7b4bb;animation:none}
+@keyframes meter{to{height:3px}}
+.hero{position:absolute;left:calc(var(--edge) + 1vw);top:37.7%;transform:translateY(-50%);pointer-events:none;filter:drop-shadow(0 3px 18px #0008)}
+.tag{color:#ff914b;display:flex;gap:11px;align-items:center;font-size:12px;letter-spacing:.2em;font-weight:600}.tag:before{content:"";width:27px;height:2px;background:var(--o)}
+h1{width:min(26vw,440px);margin:20px 0 12px;line-height:0}h1 svg{width:100%;overflow:visible}h1 span{position:absolute;opacity:0;font-size:1px}
+.sub{font-weight:500;letter-spacing:.42em;font-size:clamp(14px,1.26vw,22px);margin-top:18px;display:flex;align-items:center;gap:10px}.sub i{display:block;width:28px;transform:skew(-24deg);height:11px;background:repeating-linear-gradient(90deg,var(--o),var(--o) 5px,transparent 5px,transparent 9px)}
+.stats{margin-top:clamp(24px,4vh,50px);display:flex;gap:24px}.stats>div+div{border-left:1px solid #bdd4e243;padding-left:24px}.stats small{color:#b5c0c6;font-family:inherit;font-size:12px;letter-spacing:.1em;display:block;margin-bottom:6px}.stats strong{font-size:21px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.03em}.stats em{font:12px Menlo,monospace;color:#c8d1d6;margin-left:5px}
+.camera{position:absolute;right:var(--edge);top:43%;transform:translateY(-50%);display:grid;gap:9px}.view{position:relative;width:44px;height:44px}
+.view.active{border-color:#ff9c5fc9;background:#452919cd;color:#ff9656}.view:after{content:attr(aria-label);pointer-events:none;white-space:nowrap;position:absolute;right:calc(100% + 9px);font-size:12px;background:#061019d9;padding:6px 10px;color:white;opacity:0;transition:opacity .15s;border-radius:3px}.view:hover:after,.view:focus-visible:after{opacity:1}
+#home{margin-top:10px}
+footer{position:absolute;bottom:clamp(18px,3.8vh,52px);left:50%;width:min(82vw,1100px);transform:translateX(-50%)}
+#actions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.action{position:relative;height:var(--deck);display:block;overflow:hidden;text-align:left;background:linear-gradient(120deg,#15252fd1,#334753d1);border:1px solid #afc3ce50;border-radius:5px;isolation:isolate;transition:transform .2s,border-color .2s}
+.action:hover{transform:translateY(-3px);border-color:#f5e3cfb3;color:white}
+.action img{position:absolute;z-index:-2;width:100%;height:100%;inset:0;object-fit:cover;object-position:50% 34%;opacity:.84;transition:transform .35s;pointer-events:none}
+.action:hover img{transform:scale(1.07);opacity:1}
+.action:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#040b11a6,transparent 55%),linear-gradient(0deg,#03070cef,transparent 66%)}
+.action.selected{border-color:#ff914a;box-shadow:inset 0 0 0 1px #ff8538,0 0 20px #ff691a24;background:linear-gradient(120deg,#663319,#b7551c)}
+.action.selected:before{background:linear-gradient(90deg,#321b0bd9,transparent 55%),linear-gradient(0deg,#592304ed,transparent 66%)}.action.selected img{opacity:1}
+.idx{position:absolute;left:12px;top:10px;font-size:11px;letter-spacing:.06em;color:#d4dee6}.selected .idx{color:#ffad6e}
+.label{position:absolute;left:12px;bottom:11px;font-size:15px;font-weight:600;letter-spacing:.1em;text-shadow:0 1px 4px #000}
+.selected:after{content:"";position:absolute;bottom:0;right:0;border:7px solid transparent;border-right-color:var(--o);border-bottom-color:var(--o)}
+.transport{display:flex;justify-content:center;align-items:center;gap:15px;margin:0 0 14px;height:32px;filter:drop-shadow(0 1px 6px #000b)}
+.transport button{min-width:28px;height:32px}.transport svg{width:18px;height:18px}.transport #play svg{width:22px;height:22px;fill:currentColor;stroke:none}
+#speed{font:13px Menlo,monospace;min-width:42px}#loop.active{color:var(--o)}
+#guide{position:absolute;right:var(--edge);bottom:calc(var(--deck) + 11vh + 42px);display:flex;gap:16px;font-size:12px;color:#ccd4da;pointer-events:none;text-shadow:0 1px 5px black}
+#guide span{display:flex;gap:6px;align-items:center}#guide svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+#loading{position:absolute;left:50%;top:44%;width:190px;transform:translate(-50%,-50%);text-align:center;font-size:13px;letter-spacing:.12em;line-height:2;background:#0b101798;padding:12px;border-radius:4px}
+#loading:after{content:"";display:block;margin:8px auto 0;height:2px;background:var(--o);animation:load 1s ease-in-out infinite alternate}
+@keyframes load{from{width:12%}to{width:90%}}[hidden]{display:none!important}
+@media(max-width:1000px){footer{width:90vw}.stats{gap:13px}.stats>div+div{padding-left:13px}.hero{left:var(--edge)}.stats strong{font-size:18px}.label{font-size:13px}.action img{object-position:53% 30%}#guide{display:none}}
+@media(max-width:720px) and (orientation:portrait){
+body{--edge:16px;--deck:clamp(54px,8vh,82px)}
+header{top:max(15px,env(safe-area-inset-top));gap:7px}.brand{font-size:14px}.emblem{width:30px;height:29px}.mono,.slash,.stats,.sub i{display:none}
+.tools{gap:6px}.tool,.view{height:36px;min-width:36px;width:36px}#sound{width:auto;font-size:0;padding:0 8px;gap:0}#sound i{width:18px}.view svg,.tool svg{width:17px}
+.hero{top:12%;transform:none}.tag{font-size:9px;gap:6px}.tag:before{width:14px}h1{margin:9px 0;width:29vw}.sub{font-size:10px;margin-top:8px;letter-spacing:.23em}
+.camera{right:12px;gap:6px;top:43%}#home{margin-top:4px}.view:after{display:none}
+footer{width:calc(100% - 28px);bottom:max(14px,env(safe-area-inset-bottom))}#actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.idx{top:6px;left:8px;font-size:9px}.label{font-size:12px;left:8px;bottom:7px}.transport{gap:7px;margin-bottom:7px}.transport button{min-width:20px}#speed{min-width:34px;font-size:11px}
+}
+@media(max-height:570px){body{--edge:18px;--deck:51px}header{top:10px}.brand{font-size:14px}.emblem{height:28px;width:30px}.mono,.stats,#guide{display:none}.view,.tool{height:32px;min-width:32px;width:32px}.view svg,.tool svg{width:16px}#sound{width:auto;height:32px}.camera{gap:4px}#home{margin-top:0}footer{bottom:9px;width:94vw}.transport{margin-bottom:4px;height:25px}.hero{top:39%}.sub{font-size:11px;margin-top:7px}h1{margin:9px 0;width:23vw}.tag{font-size:9px}.label{bottom:5px;left:7px;font-size:11px}.idx{top:5px;left:7px;font-size:9px}}
+#app{background:#2d353f}
+#model{position:absolute;inset:0;width:100%;height:100%}
+#guide{bottom:calc(var(--deck) + 11vh + 32px)}
+.action{background:linear-gradient(140deg,#17202b,#3a4553)}
+.hero{filter:none}.tools{align-items:stretch}
+@media(max-width:720px){.mono,.slash{display:none}}
+@media(max-width:370px){.brand{display:none}}
+#settings{position:absolute;left:50%;transform:translateX(-50%);pointer-events:auto;display:flex;align-items:center;gap:3px;background:#0b131eda;border:1px solid #cedfea38;padding:3px;border-radius:7px;backdrop-filter:blur(12px)}
+.setting{height:34px;gap:8px;font-size:13px;font-weight:500;padding:0 clamp(10px,1.1vw,19px);letter-spacing:.045em;white-space:nowrap;border:1px solid transparent;border-radius:4px;color:#c7d1db}
+.setting svg{width:17px;height:17px;stroke-width:1.5}
+.setting[aria-pressed=true]{background:#53301f;border-color:#ed8f4e;color:#ffa666}
+#app:not([data-scene="0"]):before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(90deg,#04090fbe,#070f1a73 20%,transparent 41%,transparent 80%,#060d151a),linear-gradient(#03091275,transparent 20%,transparent 74%,#030911ac 86%,#070e18ed)}
+#model{z-index:-1}
+#app[data-scene="0"]:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#0c121cc2,transparent 26%),linear-gradient(90deg,#12192261,transparent 40%)}
+#app[data-scene="0"] .stats small,#app[data-scene="0"] .mono{color:#d8e2e8}
+#app:not([data-scene="0"]) .hero{filter:drop-shadow(1px 2px 8px #05081066)}
+#app:not([data-scene="0"]) .stats small,#app:not([data-scene="0"]) .mono{color:#d8e2e8}
+@media(max-width:1160px){.mono,.slash{display:none}.setting{padding:0 10px}}
+@media(max-width:900px){.setting{padding:0 8px;gap:5px;font-size:12px}.brand{font-size:14px}#sound{font-size:0;gap:0;padding:0 10px}.tools{gap:6px}}
+@media(max-width:770px){.brand{display:none}.setting{padding:0 6px}.setting svg{display:none}}
+@media(max-width:720px) and (orientation:portrait){
+ #settings{top:calc(100% + 11px);width:100%;gap:1px;justify-content:space-between}
+ .setting{padding:0;flex:1;height:31px;font-size:12px;gap:4px;letter-spacing:0}
+ .setting svg{display:block;width:15px;height:15px}
+ .brand{display:block}.hero{top:max(16%,120px)}
+ #app:not([data-scene="0"]):before{background:linear-gradient(#060d19a6,transparent 33%,transparent 62%,#050910dc 86%)}
+}
+@media(max-width:370px){.setting svg{display:none}}
+@media(max-height:570px){.setting{height:25px;font-size:11px}.setting svg{width:14px;height:14px}}
+</style></head><body>
+<div id="app" data-scene="0">
+<img hidden id="paint" src="paint.png">
+<img hidden id="desert" src="desert.webp">
+<img hidden id="depot" src="depot.webp">
+<img hidden id="front" src="front.webp">
+<canvas id="model" aria-label="ATLAS 三维机甲。拖动旋转，滚轮缩放，双击复位。" tabindex="0"></canvas>
+<header><svg class="emblem" viewBox="0 0 50 42"><path fill="#ff843c" d="M1 38 22 2h7l5 9H24L9 38zM14 38 27 16h9l13 22H38L31 26l-7 12Z"/></svg><div class="brand">机甲演武场</div><span class="slash"></span><span class="mono">SCENE  /  <span id="sceneNum">01</span></span>
+<nav id="settings" aria-label="切换场景"></nav><div class="tools"><button class="tool" id="sound" aria-label="音效" aria-pressed="true" title="音效开关 · M"><i><b style="--h:7px;--d:-.2s"></b><b style="--h:14px;--d:-.4s"></b><b style="--h:19px;--d:-.1s"></b><b style="--h:11px;--d:-.5s"></b><b style="--h:6px;--d:-.3s"></b></i>音效</button><button class="tool" id="fullscreen" aria-label="全屏" title="全屏 · F"></button></div></header>
+<div class="hero">
+<div class="tag">UNIT &nbsp; / &nbsp; 01</div>
+<h1><span>ATLAS</span><svg viewBox="0 0 405 72" role="img" aria-label="ATLAS"><defs><linearGradient id="metal" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#c0cbd2"/></linearGradient></defs><g fill="url(#metal)" transform="translate(13 1) skewX(-10)">
+<path id="a" d="M0 69 30 0H56L86 69H64L59 56H29L35 41H53L43 16 21 69Z"/><path d="M69 0H147V17H118V69H98V17H69Z M155 0H175V52H214L207 69H155Z"/><use href="#a" x="214"/>
+<path d="M319 0H388V16H326L322 20V26H374L386 37V56L373 69H302V53H361L366 49V42H314L302 31V15Z"/></g></svg></h1>
+<div class="sub">重型人形机甲<i></i></div>
+<div class="stats"><div><small>机体高度</small><strong>2.52</strong><em>m</em></div><div><small>机械总成</small><strong>18</strong></div><div><small>骨骼节点</small><strong>108</strong></div></div>
+</div>
+<div class="camera" id="views"></div>
+<div id="guide"><span><svg viewBox="0 0 22 22"><rect x="5" y="2" width="12" height="18" rx="6"/><path d="M11 2v7H5"/></svg>拖动旋转</span><span><svg viewBox="0 0 22 22"><rect x="5" y="2" width="12" height="18" rx="6"/><path d="M11 6v4"/></svg>滚轮缩放</span></div>
+<footer><div class="transport">
+<button id="play" aria-label="播放"></button>
+<button id="speed" title="切换播放速度">1.0×</button><button id="loop" aria-label="循环播放" title="循环播放"></button></div>
+<div id="actions" aria-label="选择机甲动作"></div></footer>
+<div id="loading">正在载入高清机体</div>
+</div>
+
+<script src="./app.js"></script></body></html>
+
+<!--
+The MIT License
+
+Copyright © 2010-2024 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+-->
